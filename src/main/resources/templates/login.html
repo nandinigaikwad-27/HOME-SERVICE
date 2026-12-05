@@ -1,0 +1,13 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Login')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav><main class="auth-page">
+<form class="auth-card" action="/login" method="post">
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+<span class="eyebrow">Welcome back</span><h1>Log in</h1>
+<p th:if="${param.registered}" class="success">Account created successfully.</p>
+<p th:if="${param.error}" class="error">Invalid email or password.</p>
+<label>Email address<input type="email" name="username" required></label>
+<label>Password<input type="password" name="password" required></label>
+<button class="btn primary full" type="submit">Log in</button>
+<p class="auth-switch">New to HomeEase? <a href="/register/customer">Create an account</a></p>
+</form></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

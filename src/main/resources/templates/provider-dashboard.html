@@ -1,0 +1,8 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Provider dashboard')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav><main class="dashboard">
+<aside class="sidebar"><h3 th:text="${profile.user.name}">Provider</h3><p th:text="${profile.approved ? 'Approved provider' : 'Awaiting approval'}"></p><a class="active" href="/provider">Bookings</a><form th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button>Log out</button></form></aside>
+<section class="dashboard-main"><div class="dashboard-heading"><div><span class="eyebrow">Provider dashboard</span><h1>Assigned work</h1></div></div>
+<article class="panel"><div class="table-wrap"><table><thead><tr><th>Customer</th><th>Service</th><th>Date & time</th><th>Status</th><th>Update</th></tr></thead><tbody>
+<tr th:each="b : ${bookings}"><td th:text="${b.customer.name}"></td><td th:text="${b.category.name}"></td><td th:text="${b.appointmentDate} + ' · ' + ${b.appointmentTime}"></td><td><span class="status" th:text="${b.status}"></span></td><td><form th:action="@{/provider/status}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><input type="hidden" name="bookingId" th:value="${b.id}"><select name="status"><option th:each="s : ${statuses}" th:value="${s}" th:text="${s}" th:selected="${s == b.status}"></option></select><button class="btn small secondary">Save</button></form></td></tr>
+<tr th:if="${#lists.isEmpty(bookings)}"><td colspan="5">No assigned bookings yet.</td></tr></tbody></table></div></article></section></main></body></html>

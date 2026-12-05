@@ -1,0 +1,7 @@
+/target/
+/data/
+/tools/
+*.mv.db
+*.trace.db
+.env
+maven.zip

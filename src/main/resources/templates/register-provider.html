@@ -1,0 +1,13 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Provider registration')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav><main class="auth-page">
+<form class="auth-card wide" th:object="${user}" action="/register/provider" method="post">
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+<span class="eyebrow">Service provider</span><h1>Join the HomeEase network</h1>
+<p th:if="${param.exists}" class="error">An account with this email already exists.</p>
+<div class="form-grid"><label>Full name<input th:field="*{name}" required></label><label>Email<input th:field="*{email}" type="email" required></label><label>Phone<input th:field="*{phone}" required></label><label>Password<input th:field="*{password}" type="password" minlength="6" required></label></div>
+<label>Address<input th:field="*{address}" required></label>
+<div class="form-grid"><label>Service category<select name="categoryId" required><option value="">Choose category</option><option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option></select></label><label>Experience<input name="experience" placeholder="e.g. 5 years" required></label></div>
+<label>About your service<textarea name="description" rows="3" required></textarea></label>
+<button class="btn primary full" type="submit">Submit registration</button>
+</form></main><footer th:replace="~{fragments :: footer}"></footer></body></html>

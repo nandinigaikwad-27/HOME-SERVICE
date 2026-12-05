@@ -1,0 +1,20 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Services')}"></head>
+<body>
+<nav th:replace="~{fragments :: nav}"></nav>
+<main class="page">
+  <header class="page-header"><span class="eyebrow">Our services</span><h1>Find the right professional</h1></header>
+  <form class="search-form" action="/services"><input name="q" th:value="${q}" placeholder="Search services..."><button class="btn primary">Search</button></form>
+  <div class="category-grid">
+    <article class="category-card service-card" th:each="category : ${categories}">
+      <img class="service-image" th:src="${category.imageUrl}" th:alt="${category.name}" loading="lazy">
+      <span class="service-tag" th:text="${category.icon}">Service</span>
+      <h3 th:text="${category.name}"></h3><p th:text="${category.description}"></p>
+      <a class="card-link" href="/register/customer">Book service →</a>
+    </article>
+  </div>
+</main>
+<footer th:replace="~{fragments :: footer}"></footer>
+</body>
+</html>

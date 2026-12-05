@@ -1,0 +1,12 @@
+<!doctype html><html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Customer dashboard')}"></head><body>
+<nav th:replace="~{fragments :: nav}"></nav><main class="dashboard">
+<aside class="sidebar"><h3 th:text="${user.name}">Customer</h3><a class="active" href="/customer">Overview</a><form th:action="@{/logout}" method="post"><input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"><button>Log out</button></form></aside>
+<section class="dashboard-main"><div class="dashboard-heading"><div><span class="eyebrow">Customer dashboard</span><h1>Good to see you</h1></div></div>
+<div class="dashboard-grid"><article class="panel"><h2>Book a service</h2><form action="/booking/create" method="post">
+<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+<label>Service<select name="categoryId" required><option th:each="c : ${categories}" th:value="${c.id}" th:text="${c.name}"></option></select></label>
+<div class="form-grid"><label>Date<input type="date" name="appointmentDate" required></label><label>Time<input type="time" name="appointmentTime" required></label></div>
+<label>Service address<input name="address" th:value="${user.address}" required></label><label>Describe the problem<textarea name="problemDescription" rows="3" required></textarea></label>
+<button class="btn primary">Request booking</button></form></article>
+<article class="panel"><h2>My bookings</h2><div class="table-wrap"><table><thead><tr><th>Service</th><th>Date</th><th>Status</th></tr></thead><tbody><tr th:each="b : ${bookings}"><td th:text="${b.category.name}"></td><td th:text="${b.appointmentDate} + ' · ' + ${b.appointmentTime}"></td><td><span class="status" th:text="${b.status}"></span></td></tr><tr th:if="${#lists.isEmpty(bookings)}"><td colspan="3">No bookings yet.</td></tr></tbody></table></div></article></div></section></main></body></html>

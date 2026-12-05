@@ -1,0 +1,6 @@
+target/
+tools/
+data/
+.git/
+.vscode/
+*.zip

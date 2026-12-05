@@ -1,0 +1,17 @@
+const menuToggle = document.querySelector(".menu-toggle");
+const navLinks = document.querySelector(".nav-links");
+
+menuToggle?.addEventListener("click", () => {
+  const isOpen = navLinks?.classList.toggle("open") ?? false;
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+});
+
+navLinks?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("open");
+    menuToggle?.setAttribute("aria-expanded", "false");
+  });
+});
+
+const dateInput = document.querySelector('input[type="date"]');
+if (dateInput) dateInput.min = new Date().toISOString().slice(0, 10);
