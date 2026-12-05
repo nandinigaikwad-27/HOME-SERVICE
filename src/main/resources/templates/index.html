@@ -9,20 +9,26 @@
       <span class="eyebrow">Trusted help at your doorstep</span>
       <h1>Everything your home needs,<br><em>all in one place.</em></h1>
       <p>Book reliable professionals for repairs, cleaning and everyday home services.</p>
+      <form class="home-search-form" action="/services" method="get" role="search">
+        <label class="sr-only" for="home-service-query">Search for a service</label>
+        <span class="home-search-icon" aria-hidden="true">⌕</span>
+        <input id="home-service-query" type="search" name="q" placeholder="What do you need help with?">
+        <button class="btn primary" type="submit">Search</button>
+      </form>
       <div class="hero-actions">
         <a class="btn primary" href="/services">Explore services</a>
         <a class="btn secondary" href="/register/customer">Create account</a>
       </div>
     </div>
     <div class="hero-card">
-      <div class="hero-badge" th:text="${#lists.size(categories)} + '+ services'">20+ services</div>
-      <div class="hero-visual">🏠</div>
-      <div class="search-strip"><span>🔍</span><span>What do you need help with?</span><b>→</b></div>
+      <div class="hero-badge"><strong th:text="${#lists.size(categories)}">20</strong><span>services</span></div>
+      <img class="hero-image" src="/images/cleaning.jpg" alt="A freshly cleaned, welcoming home">
+      <p class="hero-caption">A little help makes home feel even better.</p>
     </div>
   </section>
   <section class="section">
     <div class="section-heading"><div><span class="eyebrow">Popular categories</span><h2>How can we help?</h2></div><a href="/services">View all →</a></div>
-    <div class="category-grid">
+    <div class="category-grid home-category-grid">
       <a class="category-card" th:each="category : ${categories}" href="/register/customer">
         <img class="service-image" th:src="${category.imageUrl}" th:alt="${category.name}" loading="lazy">
         <span class="service-tag" th:text="${category.icon}">Service</span>

@@ -5,7 +5,14 @@
 <nav th:replace="~{fragments :: nav}"></nav>
 <main class="page">
   <header class="page-header"><span class="eyebrow">Our services</span><h1>Find the right professional</h1></header>
-  <form class="search-form" action="/services"><input name="q" th:value="${q}" placeholder="Search services..."><button class="btn primary">Search</button></form>
+  <form class="search-form" action="/services" method="get" role="search">
+    <label class="sr-only" for="service-query">Search services</label>
+    <input id="service-query" type="search" name="q" th:value="${q}" placeholder="Search services...">
+    <button class="btn primary" type="submit">Search</button>
+  </form>
+  <p class="empty-state" role="status" th:if="${q != null and !#strings.isEmpty(q) and #lists.isEmpty(categories)}">
+    No services found for “<span th:text="${q}">your search</span>”. Try another service name.
+  </p>
   <div class="category-grid">
     <article class="category-card service-card" th:each="category : ${categories}">
       <img class="service-image" th:src="${category.imageUrl}" th:alt="${category.name}" loading="lazy">
